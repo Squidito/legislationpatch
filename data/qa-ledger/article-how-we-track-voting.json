@@ -823,7 +823,7 @@
       "type": "process",
       "severity": "ok",
       "sourceFile": "code-app-render",
-      "sourceSpan": "await fetch('data/votes/' + billId + '.json')",
+      "sourceSpan": "await fetch('/data/votes/' + billId + '.json')",
       "section": "Updating Vote Data",
       "status": "open",
       "verify": "CONFIRMED",

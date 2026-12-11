@@ -131,6 +131,27 @@ async function waitForServer(url, ms = 15000) {
     check(await count('.bt-division[id]') > 0, 'bt-div division anchors present');
     check(await count('.status-omnibus') > 0, 'OMNIBUS badge shown');
   }
+  // «Show votes» on a static /bill/<slug>/ page. The vote file was fetched with a
+  // RELATIVE path ('data/votes/...'), which from two folders deep asks for
+  // /bill/<slug>/data/votes/<id>.json -> 404 -> «Vote detail unavailable.» on every
+  // bill page (HOTFIX-VOTE-DETAIL, 2026-12-10). Only a click runs that fetch, so
+  // click the first button and expect member rows.
+  const voted = cache.bills.find(b => (b.votes || []).some(v => !v.method)
+    && fs.existsSync(path.join(ROOT, 'data/votes', b.id + '.json')));
+  if (voted) {
+    console.log(`— bill (votes: ${voted.id} -> /bill/${billSlug(voted)}/)`);
+    await go(`/bill/${billSlug(voted)}/`);
+    await page.locator('.vote-expand-btn').first().click({ timeout: 10000 });
+    await page.waitForSelector('.vote-detail-inner, .vote-detail-error', { timeout: 10000 }).catch(() => {});
+    check(await count('.vote-detail-error') === 0 && await count('.vote-detail-inner .vote-member') > 0,
+      '«Show votes» loads member rows (not «Vote detail unavailable.»)');
+    // Member links built in JS must be root-absolute too: the 'rep?id=' fallback
+    // (member missing from the slug index) resolved under /bill/<slug>/ and 404'd.
+    check(await page.evaluate(() => repProfileHref({}, 'B001319', 'home').startsWith('/rep?id=')),
+      'member-link fallback is root-absolute (/rep?id=)');
+  } else {
+    fail('no bill with a recorded vote + vote file to test «Show votes»');
+  }
 
   // ── Floor / Reps / Rep / Favorites ──
   console.log('— floor');

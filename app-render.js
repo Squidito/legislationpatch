@@ -766,7 +766,9 @@ async function expandVoteDetail(billId, voteIdx, btnEl) {
   if (!_voteDetailCache[billId]) {
     detailEl.innerHTML = '<div class="vote-detail-loading">Loading…</div>';
     try {
-      var res = await fetch('data/votes/' + billId + '.json');
+      // Root-absolute: the static /bill/<slug>/ pages run this two folders deep,
+      // where a relative 'data/votes/...' 404'd (HOTFIX-VOTE-DETAIL, 2026-12-10).
+      var res = await fetch('/data/votes/' + billId + '.json');
       if (!res.ok) throw new Error('not found');
       _voteDetailCache[billId] = await res.json();
     } catch (_) {

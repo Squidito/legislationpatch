@@ -198,7 +198,9 @@ function repProfileHref(slugIndex, bioguideId, ref) {
   const slug = slugIndex && slugIndex[id.toUpperCase()];
   const q    = ref ? encodeURIComponent(ref) : '';
   if (slug) return '/rep/' + slug + '/' + (q ? '?ref=' + q : '');
-  return 'rep?id=' + id + (q ? '&ref=' + q : '');
+  // Root-absolute: a relative 'rep?id=' resolved under /bill/<slug>/ and 404'd
+  // (HOTFIX-VOTE-DETAIL, 2026-12-10).
+  return '/rep?id=' + id + (q ? '&ref=' + q : '');
 }
 
 function partyColor(party) {

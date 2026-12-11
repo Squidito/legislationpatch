@@ -154,7 +154,7 @@
         "B001319",
         "reps"
       ],
-      "out": "rep?id=B001319&ref=reps"
+      "out": "/rep?id=B001319&ref=reps"
     },
     {
       "args": [
@@ -162,7 +162,7 @@
         "B001319",
         "reps"
       ],
-      "out": "rep?id=B001319&ref=reps"
+      "out": "/rep?id=B001319&ref=reps"
     },
     {
       "args": [
@@ -173,7 +173,7 @@
         "ZZZZ999",
         "bills"
       ],
-      "out": "rep?id=ZZZZ999&ref=bills"
+      "out": "/rep?id=ZZZZ999&ref=bills"
     },
     {
       "args": [
@@ -225,7 +225,7 @@
         "B001319",
         null
       ],
-      "out": "rep?id=B001319"
+      "out": "/rep?id=B001319"
     }
   ]
 }
